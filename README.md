@@ -1,63 +1,61 @@
-# Análise de Algoritmos de Ordenação
+# Análise de Algoritmos de Ordenação (C++)
 
-Projeto acadêmico de **Estrutura de Dados** para estudar, implementar e comparar cinco algoritmos clássicos de ordenação em Python.
+Projeto acadêmico de Estrutura de Dados para implementar e comparar cinco algoritmos clássicos de ordenação.
 
 ## Identificação
 - **Aluno:** Matheus Fernandes Rodrigues
 - **Curso:** Estrutura de Dados
 - **Professor:** Danilo dos Santos Bezerra
-- **Data do relatório:** 28/11/2026
+- **Data:** 28/11/2026
 
-## Algoritmos implementados
-- **Insertion Sort** — insere cada elemento na posição correta da parte já ordenada.
-- **Selection Sort** — seleciona o menor elemento da parte ainda não ordenada.
-- **Bubble Sort** — compara elementos adjacentes e utiliza parada antecipada quando uma passagem não realiza trocas.
-- **Merge Sort** — divide a lista em partes menores e intercala as partes ordenadas.
-- **Quick Sort** — versão iterativa com partição de Lomuto e pivô no último elemento.
+## Algoritmos
+- Insertion Sort
+- Selection Sort
+- Bubble Sort (com parada antecipada)
+- Merge Sort
+- Quick Sort (particionamento de Lomuto, último elemento como pivô)
 
-As implementações ordenam em ordem crescente. Insertion Sort, Selection Sort e Bubble Sort modificam a lista recebida; Merge Sort devolve uma nova lista; Quick Sort modifica a lista recebida e evita recursão usando uma pilha explícita.
-
-## Estrutura
+## Arquivos
 | Arquivo | Descrição |
 |---|---|
-| `ordenacao.py` | Implementações dos cinco algoritmos e dicionário `ALGORITMOS`. |
-| `experimentos.py` | Gera entradas, mede tempos e salva resultados CSV. |
-| `testes.py` | Testes de corretude com listas vazias, pequenas, repetidas, negativas, ordenadas e inversas. |
-| `resultados.csv` | Resultados experimentais da execução original do trabalho. |
-| `.gitignore` | Arquivos ignorados pelo Git. |
+| `ordenacao.hpp` | Declarações das funções de ordenação. |
+| `ordenacao.cpp` | Implementação dos cinco algoritmos. |
+| `experimentos.cpp` | Programa de benchmark e geração de CSV. |
+| `testes.cpp` | Testes de corretude com casos variados. |
+| `resultados.csv` | Medições obtidas na execução C++ incluída no projeto. |
+| `Makefile` | Atalhos para compilar, testar e executar o benchmark. |
 
 ## Requisitos
-- Python 3.10 ou superior.
-- Nenhuma dependência externa: os scripts usam apenas a biblioteca padrão.
+- Compilador C++ com suporte a C++17 (g++ ou clang++).
+- Não há bibliotecas externas.
 
-## Como executar
-Abra o terminal na pasta do projeto.
+## Compilar e executar
 
-### Rodar testes
+### Executar testes
 ```bash
-python -m unittest testes.py
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic ordenacao.cpp testes.cpp -o testes
+./testes
 ```
 
-### Reproduzir experimentos
+### Executar experimentos
 ```bash
-python experimentos.py
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic ordenacao.cpp experimentos.cpp -o experimentos
+./experimentos
 ```
 
-O script grava ou sobrescreve `resultados.csv` na própria pasta.
+O programa gera ou sobrescreve `resultados.csv` no diretório atual.
 
-## Metodologia dos experimentos
-- Tamanhos: 500, 1.000, 2.000 e 4.000 elementos.
-- Entradas: aleatórias, já ordenadas e em ordem inversa.
-- Repetições: três medições por combinação de algoritmo, tamanho e distribuição.
-- Estatística: mediana dos tempos, em segundos.
-- Semente pseudoaleatória: `20261128`.
-- A cópia do vetor é feita antes da medição.
-- A saída é conferida com `sorted(entrada)`.
+## Metodologia
+- Vetores de 500, 1.000, 2.000 e 4.000 elementos.
+- Três condições: aleatória, ordenada e inversa.
+- Três repetições por combinação; o resultado apresentado é a mediana.
+- Semente pseudoaleatória fixa: `20261128`.
+- A cópia do vetor ocorre antes de iniciar o cronômetro.
+- Cada saída é conferida com a ordenação de referência da biblioteca padrão (`std::sort`).
+- O tempo é medido com `std::chrono::steady_clock` e registrado em segundos.
 
-O CSV apresenta as colunas `algoritmo`, `padrao`, `tamanho_n`, `tempo_mediano_s`, `repeticoes` e `semente`.
+## Observação sobre Quick Sort
+O último elemento é usado como pivô. Isso permite observar o pior caso O(n²) em sequências já ordenadas ou em ordem inversa. A escolha do pivô influencia o desempenho; outras estratégias podem produzir tempos diferentes.
 
-## Observação sobre o Quick Sort
-O pivô é sempre o último elemento do trecho processado. Essa escolha é simples para fins didáticos, mas pode gerar partições desequilibradas e tempo quadrático em entradas já ordenadas ou inversamente ordenadas. Outras estratégias de escolha do pivô podem produzir resultados diferentes.
-
-## Interpretação
-Os tempos absolutos variam conforme processador, sistema operacional, versão do Python e carga da máquina. Compare principalmente as tendências entre algoritmos e tipos de entrada no mesmo ambiente. Uma nova execução pode gerar resultados diferentes dos registrados no CSV incluído.
+## Interpretação dos resultados
+Os tempos variam de acordo com o processador, compilador, opções de otimização, sistema operacional e carga da máquina. Compare as tendências entre algoritmos sob o mesmo ambiente. Os números do CSV correspondem à execução C++ incluída; repetir o experimento pode produzir pequenas diferenças.
