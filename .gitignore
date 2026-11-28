@@ -1,14 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Executaveis gerados localmente
+/testes
+/experimentos
+*.exe
 
-# Ambientes virtuais
-.venv/
-venv/
-env/
-
-# Editores e sistema operacional
+# Arquivos de editor e sistema
 .vscode/
 .idea/
 .DS_Store
